@@ -53,7 +53,8 @@ let
     TRUSTED_HOSTS=heimdall.$domain,''${gateway%.*}.2
     DB_CONNECTION=sqlite
     DB_DATABASE=${dataDir}/database/app.sqlite
-    LOG_CHANNEL=stderr
+    LOG_CHANNEL=syslog
+    LOG_LEVEL=warning
     CACHE_STORE=file
     SESSION_DRIVER=file
     QUEUE_CONNECTION=sync
@@ -141,9 +142,6 @@ in
       "pm.max_spare_servers" = 3;
       # The settings come from the service's environment file.
       "clear_env" = "no";
-      # Laravel logs to stderr; this sends it to the journal.
-      "catch_workers_output" = "yes";
-      "decorate_workers_output" = "no";
     };
   };
 
