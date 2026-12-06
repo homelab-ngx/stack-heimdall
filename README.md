@@ -19,46 +19,46 @@ linked into `/var/lib/heimdall`.
    database and downloads Heimdall's list of apps, so the stack needs to
    reach the internet.
 3. Open `https://heimdall.<your domain>`.
-4. Add a tile with the menu at the bottom right: Items, then Add. Pick the
-   app, or Generic for any link, and enter its URL.
+4. Add a tile: Application list in the buttons at the bottom right, then
+   Add. Pick the app, or leave it empty for a plain link, and enter its URL.
 
 ## Who can open it
 
 Heimdall starts with one user, `admin`, with no password. Anyone who can
 reach `https://heimdall.<your domain>` uses the page as that user, and can
-add, change and delete tiles.
+add, change and delete tiles and read the API keys stored in them.
 
-To close it, give `admin` a password: Users in the menu, then edit `admin`.
-Visitors then sign in first. Tick Allow public access to the front page on
-the same form to let visitors see the tiles without signing in, while
+To close it, give `admin` a password: Users in the buttons at the bottom
+right, then edit `admin`. Visitors then sign in first. Tick "Allow public
+access to front" on the same form to show the tiles without a sign-in;
 changes still need the password. You can add more users there, each with
 their own tiles and an optional password.
 
-Heimdall has no OIDC sign-in, so this stack has no OIDC variables.
+Heimdall has no OIDC sign-in, so the stack has no OIDC variables.
 
 ## A tile with live data
 
 For some apps, such as Sonarr or Radarr, a tile can show data from the
-app's API, such as the size of its queue. Heimdall's server fetches it, so
-it needs a way in from the Heimdall stack. As an example, Sonarr in a stack
-installed as `downloaders`:
+app's API, such as the length of its queue. Heimdall's server fetches it,
+so it needs a way in from the Heimdall stack. As an example, Sonarr in a
+stack installed as `downloaders`:
 
 1. Link the two: `homelab stacks link add heimdall downloaders`, or Other
    stacks on the stack's Access page. The linked stack then answers at its
    installed name, on the ports its firewall opens.
-2. Add a Sonarr tile with its own URL, such as
-   `https://sonarr.<your domain>`. Tick Config, and enter
+2. Add a Sonarr tile with its own address as the URL, such as
+   `https://sonarr.<your domain>`. Under Config, tick Enable, and enter
    `http://downloaders:8989` as the URL and Sonarr's API key.
-3. Test, then Save.
+3. Test, then Save. The tile shows Sonarr's missing episodes and queue.
 
-Heimdall stores the API key in its database as plain text, so the key is
-in the backup too. A device on your network, rather than a stack, needs an
+Heimdall keeps the API key in its database as plain text, so the key is in
+the backup too. A device on your network, rather than a stack, needs an
 egress grant: `homelab stacks egress add heimdall <address> <port>/tcp`.
 
-The stack sets `ALLOW_INTERNAL_REQUESTS=true`, since a linked stack answers
-on a private address and Heimdall refuses those by default. What the stack
-can reach is still limited to linked stacks, egress grants, the host's
-routes and the internet.
+The stack sets `ALLOW_INTERNAL_REQUESTS=true`. Heimdall refuses private
+addresses without it, and a linked stack answers on one. The stack can
+still reach only linked stacks, egress grants, the host's routes and the
+internet.
 
 ## Backup and restore
 
@@ -69,7 +69,7 @@ left out, since a file copy of it can catch a write halfway. The data
 folder adds:
 
 - `.env`: `APP_KEY`, the key that signs sessions;
-- `storage/app/public`: uploaded icons and backgrounds;
+- `storage/app/public`: icons and backgrounds;
 - `SupportedApps`: the app definitions Heimdall downloaded for its tiles.
 
 To restore:
@@ -79,13 +79,12 @@ To restore:
 2. Restore both folders from your backup. Then copy
    `/var/backup/heimdall/app.sqlite` to
    `/var/lib/heimdall/database/app.sqlite`, owned by the `heimdall` user,
-   and delete any `app.sqlite-wal`, `app.sqlite-shm` or `app.sqlite-journal`
-   beside it.
+   and delete any `app.sqlite-wal`, `app.sqlite-shm` or
+   `app.sqlite-journal` beside it.
 3. Start the service.
 
-To move an install in from Heimdall's Docker image, use Export in Heimdall's
-settings there and Import here. Its tiles and tags come across, not its
-users or uploaded icons.
+To move in from another Heimdall, use Export under Settings there and
+Import here. The tiles come across, users do not.
 
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->

@@ -21,7 +21,7 @@
     ]
   },
   "health": {
-    "units": ["heimdall-setup.service", "phpfpm-heimdall.service", "nginx.service"],
+    "units": ["phpfpm-heimdall.service", "nginx.service"],
     "http": { "port": 8080, "path": "/up" }
   },
   "services": [

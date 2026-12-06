@@ -65,7 +65,8 @@ let
 
   # The folders Heimdall writes to, its APP_KEY, and its database: Heimdall
   # makes and migrates the database when it boots, so one artisan command
-  # as its user does that before php-fpm takes requests.
+  # as its user does that before php-fpm takes requests. It also downloads
+  # its list of apps when the database has none.
   setup = pkgs.writeShellScript "heimdall-setup" ''
     set -eu
     ${startEnv}
@@ -114,20 +115,6 @@ in
 
   environment.systemPackages = [ pkgs.sqlite ];
 
-  systemd.services.heimdall-setup = {
-    description = "Prepare Heimdall's state and database";
-    wantedBy = [ "multi-user.target" ];
-    before = [ "phpfpm-heimdall.service" ];
-    requiredBy = [ "phpfpm-heimdall.service" ];
-    wants = [ "network-online.target" ];
-    after = [ "network-online.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = setup;
-    };
-  };
-
   services.phpfpm.pools.heimdall = {
     user = "heimdall";
     group = "heimdall";
@@ -145,9 +132,15 @@ in
     };
   };
 
+  # The setup runs as root ("+") before each start, so a start after a
+  # restore makes the folders the backup leaves out.
   systemd.services.phpfpm-heimdall = {
-    after = [ "heimdall-setup.service" ];
-    serviceConfig.EnvironmentFile = envFile;
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+    serviceConfig = {
+      ExecStartPre = [ "+${setup}" ];
+      EnvironmentFile = envFile;
+    };
   };
 
   services.nginx = {
