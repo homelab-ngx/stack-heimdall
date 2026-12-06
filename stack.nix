@@ -45,6 +45,7 @@ let
     install -d -m 0755 /run/heimdall
     umask 077
     cat > ${envFile}.new <<EOF
+    APP_NAME=Heimdall
     APP_ENV=production
     APP_DEBUG=false
     APP_URL=https://heimdall.$domain
