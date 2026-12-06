@@ -112,7 +112,6 @@ A backup run starts `heimdall-dump.service` in the stack and waits for it before
 
 An update is kept when all of this holds, and rolled back when it does not.
 
-- `heimdall-setup.service` is active.
 - `phpfpm-heimdall.service` is active.
 - `nginx.service` is active.
 - Port 8080 answers at `/up`.
