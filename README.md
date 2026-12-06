@@ -88,6 +88,38 @@ settings there and Import here. Its tiles and tags come across, not its
 users or uploaded icons.
 
 <!-- manifest:start -->
+<!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
+
+## Grants
+
+You approve each of these before the stack starts.
+
+- Route: `heimdall.<your domain>` to port 8080 in the stack.
+
+## Backup
+
+The stack recommends these folders. None is backed up until you add it to a backup.
+
+- Database copy: `/var/backup/heimdall` in the stack.
+- Heimdall data: `/var/lib/heimdall` in the stack.
+  - Without `/database/app.sqlite*`. The live database. The database copy covers it.
+  - Without `/storage/framework/**`. Sessions, caches and compiled views it makes again.
+  - Without `/storage/logs/**`. Logs; Heimdall logs to the journal.
+  - Without `/cache/**`. Laravel's caches, made again at start.
+
+A backup run starts `heimdall-dump.service` in the stack and waits for it before it copies.
+
+## Health
+
+An update is kept when all of this holds, and rolled back when it does not.
+
+- `heimdall-setup.service` is active.
+- `phpfpm-heimdall.service` is active.
+- `nginx.service` is active.
+- Port 8080 answers at `/up`.
+
+Manifest version 9, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+
 <!-- manifest:end -->
 
 ## License
