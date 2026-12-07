@@ -1,10 +1,16 @@
 {
-  "version": 13,
-  "apps_pinned": true,
+  "$schema": "https://homelab-ngx.com/schema/stack-1.json",
+  "version": "1.0",
   "name": "heimdall",
   "nixpkgs": "nixos-unstable",
-  "icon": "heimdall",
-  "routes": [{ "host": "heimdall", "port": 8080 }],
+  "apps_pinned": true,
+  "services": [
+    { "unit": "phpfpm-heimdall.service", "icon": "heimdall" },
+    { "unit": "nginx.service" }
+  ],
+  "grants": {
+    "routes": [{ "host": "heimdall", "port": 8080 }]
+  },
   "backup": {
     "prepare": "heimdall-dump.service",
     "folders": [
@@ -21,12 +27,5 @@
       }
     ]
   },
-  "health": {
-    "units": ["phpfpm-heimdall.service", "nginx.service"],
-    "http": { "port": 8080, "path": "/up" }
-  },
-  "services": [
-    { "unit": "phpfpm-heimdall.service", "icon": "heimdall" },
-    { "unit": "nginx.service", "icon": "nginx" }
-  ]
+  "health": { "http": { "port": 8080, "path": "/up" } }
 }
