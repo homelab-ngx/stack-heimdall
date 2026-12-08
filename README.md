@@ -89,6 +89,13 @@ Import here. The tiles come across, users do not.
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
+Heimdall application dashboard and start page.
+
+## Services
+
+- [Heimdall](https://heimdall.site) (`phpfpm-heimdall.service`): Application dashboard and launcher.
+- [nginx](https://nginx.org) (`nginx.service`)
+
 ## Grants
 
 You approve each of these before the stack starts.
@@ -116,7 +123,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `nginx.service` is active.
 - Port 8080 answers at `/up`.
 
-Manifest version 1.0, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
