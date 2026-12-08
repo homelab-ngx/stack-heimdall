@@ -1,12 +1,19 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "heimdall",
+  "description": "Heimdall application dashboard and start page.",
   "nixpkgs": "nixos-unstable",
   "apps_pinned": true,
   "services": [
-    { "unit": "phpfpm-heimdall.service", "icon": "heimdall" },
-    { "unit": "nginx.service" }
+    {
+      "unit": "phpfpm-heimdall.service",
+      "label": "Heimdall",
+      "description": "Application dashboard and launcher.",
+      "upstream": "https://heimdall.site",
+      "icon": "heimdall"
+    },
+    { "unit": "nginx.service", "label": "nginx", "upstream": "https://nginx.org" }
   ],
   "grants": {
     "routes": [{ "host": "heimdall", "port": 8080 }]
