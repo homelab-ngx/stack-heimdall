@@ -4,14 +4,14 @@
   "name": "heimdall",
   "description": "Heimdall application dashboard and start page.",
   "nixpkgs": "nixos-unstable",
-  "apps_pinned": true,
   "services": [
     {
       "unit": "phpfpm-heimdall.service",
       "label": "Heimdall",
       "description": "Application dashboard and launcher.",
       "upstream": "https://heimdall.site",
-      "icon": "heimdall"
+      "icon": "heimdall",
+      "package": "heimdall"
     },
     { "unit": "nginx.service", "label": "nginx", "upstream": "https://nginx.org" }
   ],

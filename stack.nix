@@ -14,7 +14,7 @@ let
   dumpDir = "/var/backup/heimdall";
   port = 8080;
 
-  heimdall = pkgs.callPackage ./package.nix { inherit dataDir; };
+  heimdall = pkgs.heimdall;
   app = "${heimdall}/share/heimdall";
 
   php = pkgs.php84.buildEnv {
@@ -104,6 +104,12 @@ let
   '';
 in
 {
+  nixpkgs.overlays = [
+    (final: _: {
+      heimdall = final.callPackage ./package.nix { inherit dataDir; };
+    })
+  ];
+
   users.users.heimdall = {
     isSystemUser = true;
     group = "heimdall";
